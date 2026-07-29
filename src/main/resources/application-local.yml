@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/smart_tests
+    username: smart_tests
+    password: local
+
+logging:
+  level:
+    com.yuno.smarttests: DEBUG

@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16
+    container_name: smart-tests-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: smart_tests
+      POSTGRES_USER: smart_tests
+      POSTGRES_PASSWORD: local
+    volumes:
+      - smart-tests-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smart_tests -d smart_tests"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    profiles:
+      - full
+    build: .
+    container_name: smart-tests-app
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/smart_tests
+      DB_USERNAME: smart_tests
+      DB_PASSWORD: local
+      DATADOG_API_KEY: ${DATADOG_API_KEY:-}
+      DATADOG_APP_KEY: ${DATADOG_APP_KEY:-}
+      YUNO_STAGING_PUBLIC_KEY: ${YUNO_STAGING_PUBLIC_KEY:-}
+      YUNO_STAGING_PRIVATE_KEY: ${YUNO_STAGING_PRIVATE_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  smart-tests-db-data:
