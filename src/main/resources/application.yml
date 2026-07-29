@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: smart-tests
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_null
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/smart_tests}
+    username: ${DB_USERNAME:smart_tests}
+    password: ${DB_PASSWORD:local}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+smart-tests:
+  datadog:
+    base-url: ${DATADOG_BASE_URL:https://api.datadoghq.com}
+    api-key: ${DATADOG_API_KEY:}
+    application-key: ${DATADOG_APP_KEY:}
+    prod-indexes: ${DATADOG_PROD_INDEXES:*}
+    staging-indexes: ${DATADOG_STAGING_INDEXES:*}
+    search-window-days: 7
+    connect-timeout-millis: 3000
+    read-timeout-millis: 15000
+  staging:
+    base-url: ${YUNO_STAGING_BASE_URL:https://api-staging.y.uno}
+    public-key: ${YUNO_STAGING_PUBLIC_KEY:}
+    private-key: ${YUNO_STAGING_PRIVATE_KEY:}
+    connect-timeout-millis: 3000
+    read-timeout-millis: 30000
+    evidence-poll-attempts: 5
+    evidence-poll-delay-millis: 3000
+  replay:
+    executor-pool-size: 4
+
+server:
+  port: 8080
